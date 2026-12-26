@@ -1,0 +1,26 @@
+{
+  "name": "note-selfhost",
+  "private": true,
+  "description": "note 自部署包（由仓库根目录 pnpm selfhost:bundle 生成）",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  },
+  "cloudflare": {
+    "label": "note 同步服务器",
+    "products": [
+      "Workers",
+      "D1"
+    ],
+    "categories": [
+      "storage"
+    ],
+    "bindings": {
+      "DB": {
+        "description": "存放卡片、设备与附件的 D1 数据库；部署时自动创建，不需要填写任何参数或机密。"
+      }
+    }
+  }
+}
